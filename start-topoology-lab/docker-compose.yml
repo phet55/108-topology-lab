@@ -1,0 +1,11 @@
+services:
+  hub:
+    image: alpine:latest
+    container_name: hub
+    networks:
+      - star-networks
+    command: >
+      sh -c "apk add iputils &&
+            echo 'hub is running.....'  &&
+            sleep infinity"
+    restart: unless-stopped
